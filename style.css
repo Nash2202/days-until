@@ -1,0 +1,181 @@
+/* A wall calendar: white paper, one strong colour or photo per event, red pen round the day that matters. */
+@font-face{font-family:Besley;src:url(fonts/besley-800.woff2) format("woff2");font-weight:800;font-display:swap}
+
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#fff,#121317);
+  --ink:light-dark(#15171c,#f2f3f6);
+  --soft:light-dark(#5b6170,#a7acb9);
+  --line:light-dark(#c3c9d6,#444a59);
+  --well:light-dark(#edf0f6,#23262f);
+  --blue:light-dark(#1f4fd8,#86a5ff);
+  --on-blue:light-dark(#fff,#0b1226);
+  --red:light-dark(#b82a22,#ff9088);
+  --slab:Besley,Rockwell,Georgia,serif;
+  --side:max(16px,env(safe-area-inset-left),env(safe-area-inset-right));
+  --top:env(safe-area-inset-top,0px);
+  --bottom:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html:has(dialog[open]){overflow:hidden}
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%;overflow-x:clip}
+h1,h2{margin:0;font-family:var(--slab);font-weight:800;line-height:1.08;text-wrap:balance}
+p{margin:0}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+button,input{font:inherit;color:inherit}
+button,label{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 18px;border:0;border-radius:22px;background:var(--well);color:var(--ink);font-size:16px;font-weight:600;line-height:1.2;cursor:pointer}
+.btn.main{background:var(--blue);color:var(--on-blue)}
+.btn:disabled{opacity:.55}
+.btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+.btn input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.btn:has(input:focus-visible){outline:3px solid var(--blue);outline-offset:2px}
+
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:calc(var(--top) + 14px) var(--side) 14px}
+h1{font-size:30px}
+#now{margin-top:3px;font-size:15px;color:var(--soft)}
+.note{padding:14px var(--side);background:var(--well);font-size:15px}
+.note+.note{border-top:1px solid var(--line)}
+
+/* ---------- one event ---------- */
+.day{position:relative;display:flex;align-items:flex-end;width:100%;min-height:118px;padding:0;border:0;overflow:hidden;background:var(--tone,#1f4fd8);color:#fff;text-align:start}
+button.day{cursor:pointer}
+button.day:focus-visible{outline:4px solid #fff;outline-offset:-8px}
+.pic,.pic img{position:absolute;inset:0;width:100%;height:100%}
+.pic img{object-fit:cover;-webkit-touch-callout:none}
+.photo .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000000ad,#0000008c 55%,#00000066 72%,#0000009e)}
+.txt{position:relative;display:grid;grid-template:"name num" 1fr "date num" auto/minmax(0,1fr) auto;column-gap:16px;align-items:end;width:100%;padding:16px var(--side)}
+.num{grid-area:num;display:grid;justify-items:end}
+.num b{font:800 52px/1 var(--slab);font-variant-numeric:lining-nums}
+.num i{font-style:normal;font-size:15px;font-weight:600;line-height:1.2}
+.day strong{grid-area:name;font-size:20px;line-height:1.2;font-weight:700;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.day small{font-size:15px;line-height:1.35}
+.date{grid-area:date;margin-top:3px}
+.weeks{grid-area:weeks;display:none}
+.today .num b{font-size:30px;color:#ffdb4d}
+.long .num b{font-size:38px}
+
+/* the next one up, the full-screen view and the preview */
+.big{min-height:clamp(350px,94vw,500px)}
+.big .txt{grid-template:"num" auto "name" auto "date" auto "weeks" auto/minmax(0,1fr);padding-block:22px}
+.big .num{display:flex;flex-wrap:wrap;align-items:baseline;justify-self:start;gap:0 10px}
+.big .num b{font-size:clamp(92px,29vw,150px);line-height:.98}
+.big .num i{font-size:22px;white-space:nowrap}
+.big.today .num b{font-size:clamp(70px,21vw,120px);line-height:1.16}
+.big.long .num b{font-size:clamp(64px,19vw,110px)}
+.big strong{font:800 30px/1.2 var(--slab);-webkit-line-clamp:3;padding-bottom:.08em}
+.big small{font-size:17px}
+.big .date{margin-top:2px}
+.big.photo .pic::after{background:linear-gradient(to top,#000000d9,#00000094 40%,#00000021 72%,#0000)}
+.big:not(.photo){flex-direction:column;align-items:stretch;justify-content:space-between}
+.big:not(.photo) .pic{position:relative;inset:auto;height:auto}
+.pic svg,#page svg{display:block}
+.pic svg{width:min(62%,320px);margin:-14px -16px -6px auto}
+.big.short:not(.photo) .txt{margin-top:clamp(-110px,-21vw,-60px)}
+
+/* ---------- list ---------- */
+main{flex:1 0 auto;display:flex;flex-direction:column}
+#past{margin-top:22px}
+summary{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 var(--side);font-size:17px;font-weight:700;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary span{font-weight:400;color:var(--soft)}
+summary::after{content:"";width:8px;height:8px;margin-left:auto;margin-right:6px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+[open]>summary::after{transform:rotate(-135deg)}
+#old .day{min-height:92px}
+#old .day .num b{font-size:34px}
+footer{padding:30px var(--side) calc(var(--bottom) + 32px)}
+footer p{max-width:52ch;margin-bottom:14px;font-size:15px;color:var(--soft)}
+footer .btn{margin:0 6px 8px 0}
+
+/* ---------- nothing added yet ---------- */
+#empty{flex:1 0 auto;overflow:hidden;background:#1f4fd8;color:#fff}
+#page svg{width:min(76%,350px);margin:-8px auto 0}
+.ask{padding:12px var(--side) 30px}
+.ask h2{font-size:34px;max-width:12em}
+.ask .btn{margin-top:18px;background:#fff;color:#15171c}
+.ask p{margin:24px 0 8px;font-size:15px}
+#ideas{display:grid;gap:1px}
+#ideas button{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:52px;padding:8px 0;border:0;border-top:1px solid #ffffff59;background:none;text-align:start;font-weight:600;cursor:pointer}
+#ideas button span:last-child{font-weight:400}
+#empty :focus-visible{outline-color:#fff}
+
+/* ---------- full screen and editor ---------- */
+dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#000000a6}
+#full{min-height:100%}
+#full .txt{padding-bottom:calc(var(--bottom) + 30px)}
+#full .weeks{display:block;margin-top:2px}
+#full strong{display:block}
+#full .pic svg{width:min(82%,46vh,420px);margin:calc(var(--top) + 78px) auto 0}
+#full:not(.photo) .txt{margin-top:0}
+.glass{position:absolute;top:calc(var(--top) + 12px);background:#000000b3;color:#fff}
+#back{left:var(--side)}
+#change{right:var(--side)}
+#view :focus-visible{outline-color:#fff}
+
+.bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(var(--top) + 10px) var(--side) 10px;background:var(--bg)}
+.bar h2{font-size:20px;text-align:center;outline:0}
+#preview{min-height:212px}
+#preview:not(.photo){flex-direction:row;align-items:flex-end}
+#preview:not(.photo) .pic{position:absolute;inset:0;height:100%}
+#preview:not(.photo) .txt{margin-top:0;padding-right:48%}
+#preview .num i{font-size:19px}
+#preview .num b{font-size:72px}
+#preview.today .num b{font-size:52px}
+#preview.long .num b{font-size:50px}
+#preview strong{font-size:24px;-webkit-line-clamp:2}
+#preview small{font-size:15px}
+#preview .txt{padding-block:14px}
+#preview .pic svg{width:min(47%,250px);margin:-8px -8px 0 auto}
+#preview.photo{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.fields{padding:14px var(--side) calc(var(--bottom) + 30px);max-width:640px}
+.f{margin:0 0 18px;padding:0;border:0}
+.f>label,.lab,legend{display:block;padding:0;margin-bottom:6px;font-size:15px;font-weight:700}
+.f>input,#edate{-webkit-appearance:none;appearance:none;display:block;width:100%;height:50px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);font-size:17px;text-align:start}
+.f>input::placeholder{color:var(--soft);opacity:1}
+#edate{display:flex;align-items:center}
+input::-webkit-date-and-time-value{text-align:start}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+#drag{margin:-4px 0 14px;font-size:15px;color:var(--soft)}
+#oops{margin-bottom:14px;font-weight:600;color:var(--red)}
+#tones input{-webkit-appearance:none;appearance:none;display:inline-block;width:44px;height:44px;margin:0 6px 0 0;border:4px solid var(--bg);border-radius:50%;background:var(--c);cursor:pointer}
+#tones input:checked{box-shadow:0 0 0 3px var(--ink)}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:52px;cursor:pointer}
+.sw b{display:block;font-size:16px}
+.sw small{display:block;font-size:15px;color:var(--soft)}
+.sw input{-webkit-appearance:none;appearance:none;flex:none;position:relative;width:52px;height:32px;margin:0;border-radius:16px;background:var(--line);cursor:pointer;transition:background .15s}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .15s}
+.sw input:checked{background:light-dark(#1f4fd8,#4f78f0)}
+.sw input:checked::after{transform:translateX(20px)}
+#del{margin-top:26px;color:var(--red)}
+
+#toast{position:fixed;left:16px;right:16px;bottom:calc(var(--bottom) + 16px);z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:440px;min-height:56px;margin-inline:auto;padding:6px 8px 6px 18px;border-radius:14px;background:var(--ink);color:var(--bg)}
+#toasttext{overflow-wrap:anywhere}
+#undo{min-height:44px;padding:0 14px;border:0;background:none;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+/* iPhones show an empty date box as a blank space, so there the box shows our own words and the real
+   field sits on top, unseen, to open the date wheel */
+#datetext{display:none}
+.ios .datebox{position:relative;display:flex;align-items:center;height:50px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;font-size:17px}
+.ios .datebox:focus-within{outline:3px solid var(--blue);outline-offset:2px}
+.ios #datetext{display:block}
+.ios #datetext.blank{color:var(--soft)}
+.ios #edate{position:absolute;inset:0;height:100%;opacity:0}
+
+@media(min-width:700px){
+  dialog{inset:0;margin:auto;width:min(560px,92vw);height:min(800px,92%);border-radius:16px}
+}
+/* wide screens: the next event stays on the left with the rest beside it */
+@media(min-width:900px){
+  #list{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+  #list li:first-child{grid-row:1/span var(--rest,1);position:sticky;top:0;align-self:start}
+  #list li:not(:first-child) .day{height:100%}
+  #list li:only-child{grid-column:1/-1}
+  #list .big{min-height:560px}
+  #empty{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+  #page svg{width:min(80%,440px)}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

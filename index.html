@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Nothing may be loaded from, or sent to, anywhere but this app's own folder -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Days Until</title>
+<meta name="description" content="Count down the days until the things you're looking forward to.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121317" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Days Until">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" href="fonts/besley-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Days Until</h1>
+    <p id="now"></p>
+  </div>
+  <button type="button" class="btn main" id="add"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg>Add</button>
+</header>
+
+<p id="install" class="note" hidden><b>Add this to your Home Screen before you start.</b> Tap Share, then Add to Home Screen, and open it from there. Events added here in Safari won’t show up in the Home Screen app.</p>
+<p id="note" class="note" role="alert" hidden></p>
+
+<main>
+  <section id="empty" hidden>
+    <div id="page"></div>
+    <div class="ask">
+      <h2>What are you counting down to?</h2>
+      <button type="button" class="btn" id="first">Add your first event</button>
+      <p>Or start with one of these:</p>
+      <div id="ideas"></div>
+    </div>
+  </section>
+
+  <ul id="list"></ul>
+
+  <details id="past" hidden>
+    <summary>Been and gone <span id="pastn"></span></summary>
+    <ul id="old"></ul>
+  </details>
+</main>
+
+<footer id="foot" hidden>
+  <p>Everything is saved on this device and nowhere else. Save a backup now and then in case you lose or change your phone.</p>
+  <button type="button" class="btn" id="backup">Save a backup</button>
+  <label class="btn">Restore a backup<input type="file" id="restore" accept=".json,application/json"></label>
+</footer>
+
+<!-- One event. The list, the full-screen view and the editor's preview all use this. -->
+<template id="event">
+  <span class="pic"></span>
+  <span class="txt">
+    <span class="num"><b></b> <i></i></span>
+    <strong></strong>
+    <small class="date"></small>
+    <small class="weeks"></small>
+  </span>
+</template>
+
+<dialog id="view" aria-label="Countdown">
+  <div class="day" id="full"></div>
+  <button type="button" class="btn glass" id="back">Back</button>
+  <button type="button" class="btn glass" id="change">Edit</button>
+</dialog>
+
+<dialog id="edit" aria-labelledby="etitle">
+  <form id="form" novalidate>
+    <div class="bar">
+      <button type="button" class="btn" id="cancel">Cancel</button>
+      <h2 id="etitle" tabindex="-1" autofocus>New event</h2>
+      <button class="btn main" id="save">Save</button>
+    </div>
+    <div class="day" id="preview"></div>
+    <div class="fields">
+      <p id="drag" hidden>Drag the picture to move it.</p>
+      <p id="oops" role="alert" hidden></p>
+      <div class="f">
+        <label for="ename">Event</label>
+        <input id="ename" maxlength="60" autocomplete="off" enterkeyhint="next" placeholder="Holiday, birthday, gig">
+      </div>
+      <div class="f">
+        <label for="edate">Date</label>
+        <div class="datebox"><span id="datetext" aria-hidden="true"></span><input id="edate" type="date" min="1900-01-01" max="2999-12-31"></div>
+      </div>
+      <div class="f">
+        <span class="lab">Picture</span>
+        <div class="row">
+          <label class="btn"><span id="phototext">Choose a photo</span><input type="file" id="photo" accept="image/*"></label>
+          <button type="button" class="btn" id="nophoto" hidden>Remove</button>
+        </div>
+      </div>
+      <fieldset class="f" id="tones">
+        <legend>Or a colour</legend>
+      </fieldset>
+      <label class="sw">
+        <span><b>Every year</b><small>For birthdays and the like. It starts counting to the next one by itself.</small></span>
+        <input type="checkbox" role="switch" id="yearly">
+      </label>
+      <button type="button" class="btn" id="del" hidden>Delete this event</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" role="status" hidden><span id="toasttext"></span><button type="button" id="undo">Undo</button></div>
+
+<script src="dates.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
