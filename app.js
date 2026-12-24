@@ -414,5 +414,3 @@ document.documentElement.classList.toggle('ios', CSS.supports('-webkit-touch-cal
 
 // On an iPhone, Safari and the Home Screen app keep separate storage
 $('install').hidden = !(navigator.standalone === false && navigator.maxTouchPoints > 1);
-
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});

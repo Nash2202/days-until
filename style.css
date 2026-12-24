@@ -89,6 +89,7 @@ summary::after{content:"";width:8px;height:8px;margin-left:auto;margin-right:6px
 footer{padding:30px var(--side) calc(var(--bottom) + 32px)}
 footer p{max-width:52ch;margin-bottom:14px;font-size:15px;color:var(--soft)}
 footer .btn{margin:0 6px 8px 0}
+#ver{margin:14px 0 0}
 
 /* ---------- nothing added yet ---------- */
 #empty{flex:1 0 auto;overflow:hidden;background:#1f4fd8;color:#fff}
@@ -152,9 +153,9 @@ input::-webkit-date-and-time-value{text-align:start}
 .sw input:checked::after{transform:translateX(20px)}
 #del{margin-top:26px;color:var(--red)}
 
-#toast{position:fixed;left:16px;right:16px;bottom:calc(var(--bottom) + 16px);z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:440px;min-height:56px;margin-inline:auto;padding:6px 8px 6px 18px;border-radius:14px;background:var(--ink);color:var(--bg)}
+#toast,#newver{position:fixed;left:16px;right:16px;bottom:calc(var(--bottom) + 16px);z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:440px;min-height:56px;margin-inline:auto;padding:6px 8px 6px 18px;border-radius:14px;background:var(--ink);color:var(--bg)}
 #toasttext{overflow-wrap:anywhere}
-#undo{min-height:44px;padding:0 14px;border:0;background:none;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#undo,#newver button{min-height:44px;padding:0 14px;border:0;background:none;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 
 /* iPhones show an empty date box as a blank space, so there the box shows our own words and the real
    field sits on top, unseen, to open the date wheel */

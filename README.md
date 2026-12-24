@@ -6,6 +6,7 @@ Create events to count down the days until. Give each one a name, a date and a p
 - Drag the photo to choose which part shows
 - Turn on **Every year** for birthdays, and it moves on to the next one by itself
 - Works with no signal, once it's been opened once
+- Updates itself. It looks for a new version whenever it's opened and switches to it. If you're already in the middle of something, it asks first. The version date is at the bottom of the page
 - Saves a backup file you can restore on another phone
 
 ## Put it on your phone
@@ -34,11 +35,12 @@ Do it in that order. On an iPhone, Safari and the Home Screen app keep separate 
 | `dates.js` | Counting days and writing dates |
 | `app.js` | The list, the editor, saving and backups |
 | `style.css` | How it looks |
-| `sw.js` | Offline support |
+| `sw.js`, `update.js` | Offline support and updates |
+| `files.json` | The files kept for offline use |
 | `test/` | Checks on the date sums |
 
 Run the tests with `npm test`. They need Node 18 or later and nothing else.
 
-After changing any file, bump the number in `VERSION` at the top of `sw.js`, or phones will keep showing the old version.
+Phones pick up changes by themselves, so there's no version number to raise. If you add a file, put it in `files.json` too, or it won't be there when there's no signal.
 
 The Besley font is used under the SIL Open Font License (`fonts/OFL.txt`).

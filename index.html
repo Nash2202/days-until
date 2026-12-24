@@ -53,6 +53,7 @@
   <p>Everything is saved on this device and nowhere else. Save a backup now and then in case you lose or change your phone.</p>
   <button type="button" class="btn" id="backup">Save a backup</button>
   <label class="btn">Restore a backup<input type="file" id="restore" accept=".json,application/json"></label>
+  <p id="ver"></p>
 </footer>
 
 <!-- One event. The list, the full-screen view and the editor's preview all use this. -->
@@ -110,9 +111,11 @@
   </form>
 </dialog>
 
+<div id="newver" role="status" hidden><span>New version ready</span><button type="button">Update</button></div>
 <div id="toast" role="status" hidden><span id="toasttext"></span><button type="button" id="undo">Undo</button></div>
 
 <script src="dates.js"></script>
 <script src="app.js"></script>
+<script src="update.js"></script>
 </body>
 </html>
